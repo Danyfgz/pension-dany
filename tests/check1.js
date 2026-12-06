@@ -1,0 +1,18 @@
+const E = require('../www/js/engine.js');
+const cfg = JSON.parse(JSON.stringify(E.DEFAULT_CFG));
+const r = E.calcular(cfg);
+const f = n => Number(n).toFixed(2);
+console.log('Fecha pensión', E.fmt(r.fechaPension), 'edad actual', r.edadActual);
+console.log('Semanas reconocidas', r.semanasReconocidas, '→ al pensionarte', r.semanasFinal, '(días futuros', r.diasFuturos+')');
+console.log('Promedio 250 sem', f(r.promedioDiario), 'semanas usadas', r.promedio.semanas);
+const l = r.ley73;
+console.log('UMA pensión', f(l.uma), 'VSM', l.vsm.toFixed(6), 'grupo', l.grupo.etiqueta, 'cuantía', l.pctCuantia, 'incr años', l.inc.anios, '=', l.pctIncremento.toFixed(3), 'total %', l.pctTotal.toFixed(3));
+console.log('mensual', f(l.mensual), 'x1.11', f(l.actualizada), 'x edad', f(l.pensionBase), 'asig', f(l.asig.monto), 'TOTAL', f(l.pensionMensual), 'tasa', (l.tasaReemplazo*100).toFixed(2)+'%');
+console.log('Pensión mínima', f(l.minima));
+console.log('--- Reproducción del estudio de referencia (2077 semanas, prom 784.10, UMA 126.33) ---');
+const ref = E.calcLey73({promedioDiario:784.10, semanas:2077, edad:60, fechaPension:E.parse('2028-04-17'), familia:{esposa:true}, umaPension:126.33}, E.DEFAULT_PARAMS);
+console.log('VSM', ref.vsm.toFixed(6), 'incr', ref.inc.anios, ref.pctTotal.toFixed(3)+'%', 'mensual', f(ref.mensual), 'act', f(ref.actualizada), 'base', f(ref.pensionBase), 'asig', f(ref.asig.monto), 'total', f(ref.pensionMensual));
+console.log('--- Proyección por edades (con mis supuestos) ---');
+E.proyeccionEdades(cfg).forEach(x=>console.log(x.edad, E.fmt(x.fecha), x.semanas, f(x.promedio), f(x.pension), (x.tasa*100).toFixed(1)+'%'));
+console.log('--- Ley 97 ---'); console.log(r.ley97);
+console.log('UMA 2028', f(E.umaDe(E.parse('2028-04-17'), E.DEFAULT_PARAMS)));

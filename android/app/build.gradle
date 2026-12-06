@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'mx.dany.pension'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "mx.dany.pension"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // La app web vive en /www y se empaqueta tal cual como assets
+            assets.srcDirs = ['../../www']
+        }
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+}
